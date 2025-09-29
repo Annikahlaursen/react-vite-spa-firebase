@@ -1,8 +1,8 @@
 export default function AboutPage() {
-    return (
-        <section className="page">
-            <h1>About Page</h1>
-            <p>Who we are and what we do 🤷🏼‍♂️</p>
-        </section>
-    );
+  return (
+    <section className="page">
+      <h1>Create Page</h1>
+      <p>Who we are and what we do 🤷🏼‍♂️</p>
+    </section>
+  );
 }
