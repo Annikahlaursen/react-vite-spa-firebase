@@ -1,11 +1,11 @@
 // pages/HomePage.jsx
 import { useEffect, useState } from "react";
+import PostCard from "../components/PostCard";
 
 export default function HomePage() {
   const [posts, setPosts] = useState([]);
 
   async function getPosts() {
-    // UDSKIFT [dit-projekt-navn] med dit faktiske Firebase projekt navn!
     const url =
       "https://react-vite-spa-firebase-default-rtdb.europe-west1.firebasedatabase.app//posts.json";
     const response = await fetch(url);
@@ -27,12 +27,11 @@ export default function HomePage() {
 
   return (
     <section className="page">
-      <h1>Mine Posts</h1>
-      {posts.map((post) => (
-        <div key={post.id}>
-          <p>{post.caption}</p>
-        </div>
-      ))}
+      <section className="grid">
+        {posts.map((post) => (
+          <PostCard post={post} key={post.id} />
+        ))}
+      </section>
     </section>
   );
 }
